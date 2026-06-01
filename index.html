@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Safar AI">
+  <meta name="description" content="Your AI-powered private trip planner for India and abroad">
+  <title>Safar AI – Private Trip Planner</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">✈</div>
+    <div class="splash-name">Safar AI</div>
+    <div class="splash-sub">Your Private Trip Planner</div>
+    <div class="splash-loader"><div class="splash-bar"></div></div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" style="display:none;">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-logo">✈ Safar AI</div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="openProfile()">
+        <div class="avatar-circle">YS</div>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE CONTAINER -->
+  <div class="page-container">
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <div class="home-hero">
+        <div class="hero-greeting" id="greeting-text">Good morning! 🌅</div>
+        <div class="hero-title">Where to next,<br><span class="gold">traveller?</span></div>
+        <div class="hero-sub">AI plans your perfect trip in seconds</div>
+        <button class="hero-btn" onclick="openPlanModal()">
+          <span>✨ Plan a New Trip</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- QUICK SEARCH BAR -->
+      <div class="search-bar" onclick="openPlanModal()">
+        <span class="search-icon">🔍</span>
+        <span class="search-placeholder">Search destinations, hotels, trains...</span>
+      </div>
+
+      <!-- QUICK TRIP CHIPS -->
+      <div class="section-header">
+        <div class="section-title">⚡ Weekend Getaways from Pune</div>
+      </div>
+      <div class="chips-scroll">
+        <div class="dest-chip" onclick="quickSearch('Goa')">🏖 Goa</div>
+        <div class="dest-chip" onclick="quickSearch('Mahabaleshwar')">🏔 Mahableshwar</div>
+        <div class="dest-chip" onclick="quickSearch('Lonavala')">🌧 Lonavala</div>
+        <div class="dest-chip" onclick="quickSearch('Nashik')">🍷 Nashik</div>
+        <div class="dest-chip" onclick="quickSearch('Mumbai')">🌆 Mumbai</div>
+        <div class="dest-chip" onclick="quickSearch('Aurangabad')">🏛 Aurangabad</div>
+        <div class="dest-chip" onclick="quickSearch('Hampi')">🗿 Hampi</div>
+        <div class="dest-chip" onclick="quickSearch('Coorg')">🌿 Coorg</div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="section-header">
+        <div class="section-title">🗺 Plan by Mood</div>
+      </div>
+      <div class="category-grid">
+        <div class="cat-card" onclick="moodSearch('Beach & Relaxation')">
+          <div class="cat-emoji">🏖</div>
+          <div class="cat-name">Beach</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Mountain & Adventure')">
+          <div class="cat-emoji">🏔</div>
+          <div class="cat-name">Mountains</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Culture & Heritage')">
+          <div class="cat-emoji">🏛</div>
+          <div class="cat-name">Heritage</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Spiritual & Temples')">
+          <div class="cat-emoji">🛕</div>
+          <div class="cat-name">Spiritual</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Wildlife & Nature Safari')">
+          <div class="cat-emoji">🐅</div>
+          <div class="cat-name">Wildlife</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('International luxury')">
+          <div class="cat-emoji">✈</div>
+          <div class="cat-name">International</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Food Tour & Culinary')">
+          <div class="cat-emoji">🍜</div>
+          <div class="cat-name">Food Tour</div>
+        </div>
+        <div class="cat-card" onclick="moodSearch('Kids & Family Fun theme parks')">
+          <div class="cat-emoji">🎡</div>
+          <div class="cat-name">Family</div>
+        </div>
+      </div>
+
+      <!-- INTERNATIONAL TRENDING -->
+      <div class="section-header">
+        <div class="section-title">🌍 Trending International</div>
+      </div>
+      <div class="intl-scroll">
+        <div class="intl-card" onclick="quickSearch('Bali Indonesia')">
+          <div class="intl-flag">🇮🇩</div>
+          <div class="intl-name">Bali</div>
+          <div class="intl-price">From ₹35k</div>
+        </div>
+        <div class="intl-card" onclick="quickSearch('Dubai UAE')">
+          <div class="intl-flag">🇦🇪</div>
+          <div class="intl-name">Dubai</div>
+          <div class="intl-price">From ₹28k</div>
+        </div>
+        <div class="intl-card" onclick="quickSearch('Bangkok Thailand')">
+          <div class="intl-flag">🇹🇭</div>
+          <div class="intl-name">Bangkok</div>
+          <div class="intl-price">From ₹32k</div>
+        </div>
+        <div class="intl-card" onclick="quickSearch('Singapore')">
+          <div class="intl-flag">🇸🇬</div>
+          <div class="intl-name">Singapore</div>
+          <div class="intl-price">From ₹45k</div>
+        </div>
+        <div class="intl-card" onclick="quickSearch('Maldives')">
+          <div class="intl-flag">🇲🇻</div>
+          <div class="intl-name">Maldives</div>
+          <div class="intl-price">From ₹65k</div>
+        </div>
+        <div class="intl-card" onclick="quickSearch('Paris France')">
+          <div class="intl-flag">🇫🇷</div>
+          <div class="intl-name">Paris</div>
+          <div class="intl-price">From ₹80k</div>
+        </div>
+      </div>
+
+      <div style="height:80px"></div>
+    </div>
+
+    <!-- PLAN PAGE (AI Chat) -->
+    <div id="page-plan" class="page">
+      <div class="plan-header">
+        <button class="back-btn" onclick="goBack()">← Back</button>
+        <div class="plan-title">AI Trip Planner</div>
+        <button class="reset-btn" onclick="resetPlan()">Reset</button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-bubble ai-bubble">
+          <div class="bubble-avatar">✈</div>
+          <div class="bubble-text">
+            Namaste! 🙏 I'm Safar AI, your personal trip planner.<br><br>
+            Tell me — <strong>where do you want to go?</strong> Or let me surprise you based on your mood!
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Type destination or ask anything..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="send-btn" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+
+    <!-- TRIPS PAGE -->
+    <div id="page-trips" class="page">
+      <div class="page-title-bar">My Trips</div>
+      <div id="saved-trips-list">
+        <div class="empty-state">
+          <div class="empty-icon">🗺</div>
+          <div class="empty-text">No saved trips yet</div>
+          <div class="empty-sub">Plan a trip and save it here</div>
+          <button class="empty-btn" onclick="switchTab('home')">Start Planning</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPLORE PAGE -->
+    <div id="page-explore" class="page">
+      <div class="page-title-bar">Explore</div>
+
+      <div class="explore-section">
+        <div class="section-title" style="padding:0 16px 8px">🇮🇳 India Destinations</div>
+        <div class="explore-grid" id="india-grid"></div>
+      </div>
+
+      <div class="explore-section">
+        <div class="section-title" style="padding:16px 16px 8px">🌍 International</div>
+        <div class="explore-grid" id="intl-grid"></div>
+      </div>
+      <div style="height:80px"></div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page">
+      <div class="page-title-bar">My Profile</div>
+      <div class="profile-card">
+        <div class="profile-avatar">YS</div>
+        <div class="profile-name">Your Name</div>
+        <div class="profile-city">📍 Pune, Maharashtra</div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">Family Members</div>
+        <div class="family-list" id="family-list"></div>
+        <button class="add-member-btn" onclick="addFamilyMember()">+ Add Family Member</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">Travel Preferences</div>
+        <div class="pref-row">
+          <span>Default Budget</span>
+          <select class="pref-select" id="pref-budget">
+            <option>Budget (₹)</option>
+            <option selected>Mid-range (₹₹)</option>
+            <option>Luxury (₹₹₹)</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span>Home City</span>
+          <select class="pref-select" id="pref-city">
+            <option selected>Pune</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+          </select>
+        </div>
+        <div class="pref-row">
+          <span>Dietary</span>
+          <select class="pref-select" id="pref-diet">
+            <option>Vegetarian</option>
+            <option selected>Both</option>
+            <option>Non-Vegetarian</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">API Key (for AI Planning)</div>
+        <div class="api-notice">Enter your Anthropic API key to enable AI trip planning</div>
+        <input type="password" id="api-key-input" class="api-input" placeholder="sk-ant-..." value="">
+        <button class="save-api-btn" onclick="saveApiKey()">Save API Key</button>
+        <div id="api-status" class="api-status"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-label">App Info</div>
+        <div class="info-row"><span>Version</span><span>1.0.0 PWA</span></div>
+        <div class="info-row"><span>AI Model</span><span>Claude Sonnet 4</span></div>
+        <div class="info-row"><span>Hotels</span><span>Booking.com MCP</span></div>
+      </div>
+      <div style="height:80px"></div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('home')" id="nav-home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('explore')" id="nav-explore">
+      <span class="nav-icon">🔭</span>
+      <span class="nav-label">Explore</span>
+    </button>
+    <button class="nav-item fab-item" onclick="openPlanModal()">
+      <div class="fab-btn">✨</div>
+    </button>
+    <button class="nav-item" onclick="switchTab('trips')" id="nav-trips">
+      <span class="nav-icon">🗺</span>
+      <span class="nav-label">My Trips</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('profile')" id="nav-profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profile</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- PLAN MODAL -->
+<div id="plan-modal" class="modal-overlay" style="display:none;">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Plan My Trip ✨</div>
+
+    <div class="modal-scroll">
+      <div class="form-group">
+        <label>Who's coming?</label>
+        <div class="toggle-chips" id="traveller-chips">
+          <div class="toggle-chip selected" data-val="Self">👤 Self</div>
+          <div class="toggle-chip" data-val="Spouse">👫 Spouse</div>
+          <div class="toggle-chip" data-val="Child-8">👧 Kid (8)</div>
+          <div class="toggle-chip" data-val="Child-12">👦 Kid (12)</div>
+          <div class="toggle-chip" data-val="Parents">👴 Parents</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Travel Mood</label>
+        <div class="toggle-chips single" id="mood-chips">
+          <div class="toggle-chip selected" data-val="Beach & relaxation">🏖 Beach</div>
+          <div class="toggle-chip" data-val="Mountain adventure">🏔 Adventure</div>
+          <div class="toggle-chip" data-val="Cultural heritage">🏛 Culture</div>
+          <div class="toggle-chip" data-val="Spiritual pilgrimage">🛕 Spiritual</div>
+          <div class="toggle-chip" data-val="Food and culinary tour">🍜 Food</div>
+          <div class="toggle-chip" data-val="Family fun with kids">🎡 Family</div>
+          <div class="toggle-chip" data-val="Wildlife safari">🐅 Wildlife</div>
+          <div class="toggle-chip" data-val="Luxury international">✈ International</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Budget</label>
+        <div class="toggle-chips single" id="budget-chips">
+          <div class="toggle-chip" data-val="Budget under 5000 per person">₹ Budget</div>
+          <div class="toggle-chip selected" data-val="Mid-range 5000 to 15000 per person">₹₹ Mid</div>
+          <div class="toggle-chip" data-val="Luxury above 15000 per person">₹₹₹ Luxury</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>From City</label>
+        <input type="text" id="modal-from" class="form-input" value="Pune" placeholder="Your city">
+      </div>
+
+      <div class="form-group">
+        <label>Destination <span class="label-optional">(leave blank for AI suggestions)</span></label>
+        <input type="text" id="modal-dest" class="form-input" placeholder="e.g. Goa, Bali, Kerala...">
+      </div>
+
+      <div class="form-group">
+        <label>Travel Dates</label>
+        <input type="text" id="modal-dates" class="form-input" placeholder="e.g. July 10–14, flexible">
+      </div>
+
+      <div class="form-group">
+        <label>Duration</label>
+        <div class="toggle-chips single" id="duration-chips">
+          <div class="toggle-chip" data-val="1 day">1 Day</div>
+          <div class="toggle-chip" data-val="2 to 3 days weekend">Weekend</div>
+          <div class="toggle-chip selected" data-val="4 to 5 days">4–5 Days</div>
+          <div class="toggle-chip" data-val="7 days one week">1 Week</div>
+          <div class="toggle-chip" data-val="10 to 14 days">10–14 Days</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea id="modal-prefs" class="form-textarea" placeholder="e.g. vegetarian food, sea-view room, no flights..."></textarea>
+      </div>
+
+      <button class="plan-submit-btn" onclick="submitPlan()">
+        <span id="plan-btn-text">✨ Generate My Trip Plan</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TRIP RESULT MODAL -->
+<div id="result-modal" class="modal-overlay" style="display:none;">
+  <div class="modal-sheet modal-full">
+    <div class="modal-handle"></div>
+    <div class="result-modal-header">
+      <button class="close-btn" onclick="closeResult()">✕</button>
+      <div class="result-modal-title" id="result-title">Your Trip Plan</div>
+      <button class="save-trip-btn" onclick="saveCurrentTrip()">💾 Save</button>
+    </div>
+    <div id="result-content" class="result-content"></div>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner" class="install-banner" style="display:none;">
+  <div class="install-text">📲 Add Safar AI to your home screen!</div>
+  <button class="install-btn" onclick="installApp()">Install</button>
+  <button class="install-close" onclick="document.getElementById('install-banner').style.display='none'">✕</button>
+</div>
+
+<script src="js/app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

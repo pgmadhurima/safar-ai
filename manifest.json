@@ -1,0 +1,44 @@
+{
+  "name": "Safar AI – Trip Planner",
+  "short_name": "Safar AI",
+  "description": "Your AI-powered private trip planner for India and abroad",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "orientation": "portrait",
+  "lang": "en-IN",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan a Trip",
+      "short_name": "Plan",
+      "description": "Start planning a new trip",
+      "url": "/?action=plan",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "Explore Destinations",
+      "short_name": "Explore",
+      "description": "Browse destinations",
+      "url": "/?tab=explore",
+      "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}
